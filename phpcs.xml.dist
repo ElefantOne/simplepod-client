@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="SimplepodClient">
+    <description>PSR-12 coding standard for the SimplePod client project.</description>
+
+    <file>bin</file>
+    <file>src</file>
+
+    <rule ref="PSR12"/>
+</ruleset>

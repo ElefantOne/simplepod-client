@@ -1,0 +1,12 @@
+{
+    "instanceMarket": "/instances/market/1",
+    "instanceTemplate": "/instances/templates/38",
+    "gpuCount": 1,
+    "startScript": "echo ready",
+    "envVariables": [
+        {
+            "name": "JUPYTER_TOKEN",
+            "value": "replace-me"
+        }
+    ]
+}

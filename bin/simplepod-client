@@ -1,0 +1,45 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$vendorAutoload = __DIR__ . '/../vendor/autoload.php';
+
+if (is_file($vendorAutoload)) {
+    require $vendorAutoload;
+} else {
+    require __DIR__ . '/../autoload.php';
+}
+
+use SimplepodClient\Application;
+use SimplepodClient\Command\CreateInstanceCommand;
+use SimplepodClient\Command\DeleteInstanceCommand;
+use SimplepodClient\Command\HelpCommand;
+use SimplepodClient\Command\ListInstancesCommand;
+use SimplepodClient\Command\ListMarketCommand;
+use SimplepodClient\Command\ListTemplatesCommand;
+use SimplepodClient\Config\Environment;
+use SimplepodClient\Console\ArgvInput;
+use SimplepodClient\Console\Output;
+use SimplepodClient\Http\CurlHttpClient;
+use SimplepodClient\Simplepod\SimplepodClient;
+
+$input = new ArgvInput($_SERVER['argv']);
+$output = new Output();
+$environment = Environment::fromGlobals($_ENV, $_SERVER);
+$httpClient = new CurlHttpClient();
+$simplepodClient = new SimplepodClient($httpClient, $environment);
+
+$application = new Application(
+    [
+        new HelpCommand(),
+        new ListInstancesCommand($simplepodClient),
+        new CreateInstanceCommand($simplepodClient),
+        new DeleteInstanceCommand($simplepodClient),
+        new ListMarketCommand($simplepodClient),
+        new ListTemplatesCommand($simplepodClient),
+    ],
+    'SimplePod CLI Client',
+);
+
+exit($application->run($input, $output));
