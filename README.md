@@ -109,7 +109,6 @@ bin/simplepod-client instances:delete --id=<instance-id>
 - `examples/create-instance.json` matches the SimplePod `POST /instances` request shape for Docker instances.
 - Authentication uses the `X-AUTH-TOKEN` header expected by SimplePod.
 - `templates:list` reads your private templates because `instances:create` expects an `instanceTemplate` IRI such as `/instances/templates/38`.
-- The local test runner in this repository does not hit the network; it only validates request shaping and CLI utilities.
 
 ## License
 
